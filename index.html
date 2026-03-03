@@ -274,9 +274,6 @@
         .feature h3 { margin-bottom: 14px; font-size: 1.45rem; font-weight: 700; }
         .feature p { font-size: 1.2rem; }
 
-        /* ────────────────────────────────────────────────
-           New "Choose your solution" section styles
-        ───────────────────────────────────────────────── */
         .choose-solution {
             text-align: center;
             margin: 80px 0 120px;
@@ -295,7 +292,7 @@
         }
 
         .compare-btn {
-            display: inline-flex;                /* changed from flex to inline-flex so it doesn't take full width */
+            display: inline-flex;
             align-items: center;
             gap: 24px;
             background: var(--primary-dark);
@@ -314,25 +311,23 @@
         .hero4 .container {
             display: flex;
             flex-direction: column;
-            align-items: flex-start;       /* keeps h2 and p left-aligned */
+            align-items: flex-start;
             position: relative; 
-            max-width: 1200px;           /* allows absolute positioning if needed */
+            max-width: 1200px;
         }
 
         .hero4 .container .compare-btn {
-            margin-top: -152px;              /* space after paragraph */
-            margin-left: auto;             /* pushes to right */
+            margin-top: -152px;
+            margin-left: auto;
             margin-right: 0px;
         }
 
-        /* Optional: make sure it stays right-aligned on larger screens */
         @media (min-width: 769px) {
             .hero4 .container .compare-btn {
                 margin-left: auto;
             }
         }
 
-        /* On mobile, center it again if you prefer */
         @media (max-width: 768px) {
             .hero4 .container .compare-btn {
                 margin-left: auto;
@@ -340,7 +335,6 @@
             }
         }
 
-        /* Optional: on very small screens, center it again */
         @media (max-width: 768px) {
             .compare-btn {
                 margin-left: auto;
@@ -354,10 +348,6 @@
             box-shadow: 0 10px 30px rgba(37,99,235,0.25);
         }
 
-        /* ────────────────────────────────────────────────
-           New detailed product cards section (after choose solution)
-        ───────────────────────────────────────────────── */
-        /* Main parent cards */
 .product-cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
@@ -376,13 +366,13 @@
 }
 
 .product-card2 {
-    background: #000000;               /* pure black background */
-    border: 1px solid #333;            /* subtle dark border for definition */
+    background: #000000;
+    border: 1px solid #333;
     border-radius: var(--radius2);
     padding: 48px 48px;
     margin-right: 25px;
     box-shadow: var(--shadow);
-    color: white;                      /* all text white by default */
+    color: white;
 }
 
 .product-card2 p{
@@ -397,16 +387,13 @@
     font-weight: 500;
 }
 
-
-
-/* Make inner section cards contrast nicely on black background */
 .product-card2 .product-section {
-    background: #111111;               /* dark gray inner cards */
+    background: #111111;
     border: 1px solid #333333;
     border-radius: 12px;
     padding: 24px 28px;
     margin: 32px 0;
-    color: white;                      /* ensure text stays white */
+    color: white;
 }
 
 .product-card2 .product-section h4 {
@@ -414,12 +401,12 @@
 }
 
 .product-card2 .product-section ul li svg {
-    fill: #60a5fa;                     /* light blue checkmarks for visibility */
+    fill: #60a5fa;
 }
 
 .product-card2 .product-section p,
 .product-card2 .product-section ul li {
-    color: #e5e7eb;                    /* light gray for body text */
+    color: #e5e7eb;
 }
 
 .product-card2 h2 {
@@ -433,13 +420,12 @@
 }
 
         .product-card:nth-child(2) {
-            background: #f0fdfa;          /* light mint/teal for Studio – matches site */
+            background: #f0fdfa;
             border-color: #a7f3d0;
         }
 
-        /* Inner section cards (What you get, Perfect for, Pricing) */
         .product-section {
-            background: #f8fafc;          /* very light gray background */
+            background: #f8fafc;
             border: 1px solid #e2e8f0;
             border-radius: 12px;
             padding: 24px 28px;
@@ -966,7 +952,6 @@
             </div>
         </section>
 
-            <!-- Choose your solution intro -->
         <section class="hero4">
             <div class="container">
                 <h2>Choose your solution</h2>
@@ -976,7 +961,6 @@
                     </a>
             </div>
 
-            <!-- NEW DETAILED PRODUCT SECTION – separate from pricing -->
             <div class="product-cards">
 
                 <!-- Simply Static Pro -->
@@ -1016,7 +1000,7 @@
                     </div>
                 </div>
 
-                <!-- Simply Static Studio – use product-card2 for black bg + white text -->
+                <!-- Simply Static Studio -->
                 <div class="product-card2">
                     <h2>Simply Static Studio</h2>
                     <div class="tagline">All-in-one managed WordPress hosting.</div>
