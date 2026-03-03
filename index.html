@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simply Static – WordPress Static Site Generator</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #023fe5;
+            --dark-purple: #0f172a;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --light: #f8fafc;
+            --radius: 14px;
+            --radius2: 5px;
+            --shadow: 0 10px 30px rgba(0,0,0,0.06);
+            --transition: all 0.4s ease;
+            --dark: #0f172a;
+            --purple-dark: #0d0223;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            line-height: 1.65;
+            background: #ffffff;
+        }
+
+        .container { max-width: 1200px; margin: auto; padding: 0 24px; }
+
+        header {
+            padding: 20px 0;
+            border-bottom: none;
+            background: var(--purple-dark);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: opacity 0.2s;
+        }
+
+        nav a:hover { opacity: 0.8; }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .account {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .account svg {
+            width: 16px;
+            height: 16px;
+            fill: white;
+        }
+
+        .btn {
+            background: var(--primary-dark);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            max-width: 180px;
+            max-height: 40px;
+        }
+
+        .btn:hover { background: var(--primary-dark); transform: translateY(-1px); }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+                        url("hero.jpg") center/cover no-repeat;
+            padding: 160px 0 250px;
+            margin-top: -10px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 4.0rem;
+            font-weight: 800;
+            max-width: 950px;
+            margin: -20px auto 30px;
+            line-height: 1.15;
+            color: white;
+            padding-top: -40px;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: #f1f5f9;
+            max-width: 950px;
+            margin: 0 auto 2px;
+        }
+
+        .hero .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            margin-top: 30px;
+        }
+
+        .hero2 {
+            background: rgb(250, 250, 250);
+            padding: 350px 0 70px;
+            margin-top: -330px;
+            text-align: center;
+            color: rgb(0, 0, 0);
+        }
+
+        .hero2 p {
+            font-size: 1.3rem;
+            color: #000000;
+            max-width: 680px;
+            margin: -80px auto 50px;
+            font-weight: bold;
+        }
+
+        .hero3 {
+            background: rgb(255, 255, 255);
+            padding: 350px 0 70px;
+            margin-top: -330px;
+            text-align: left;
+            color: rgb(0, 0, 0);
+        }
+
+        .hero3 p {
+            text-align: left;
+            margin-bottom: 100px;
+        }
+
+        .hero3 h2 {
+            text-align: left;
+            max-width: 600px;
+        }
+
+        .hero4 {
+            background: rgba(241, 241, 241, 0.564);
+            padding: 100px 0 70px;
+            margin-top: 50px;
+            text-align: left;
+            color: rgb(0, 0, 0);
+        }
+
+        .hero4 p {
+            text-align: left;
+            margin-bottom: 100px;
+            max-width: 700px;
+            font-size: 1.5rem;
+        }
+
+        .hero4 h2 {
+            text-align: left;
+            max-width: 600px;
+        }
+
+        .trust-logos {
+            display: flex;
+            flex-wrap:inherit;
+            justify-content: center;
+            gap: 50px;
+            overflow-x: visible;
+            padding: 20px 0;
+            max-width: 50%;
+            margin: 0 auto 60px;
+        }  
+
+        .trust-logos img {
+            height: 28px;
+            width: auto;
+            flex-shrink: 0;
+        }
+
+        section { padding: 100px 0; }
+
+        h2 {
+            text-align: center;
+            font-size: 2.6rem;
+            font-weight: 800;
+            margin-bottom: 24px;
+        }
+
+        .section-sub {
+            text-align: left;
+            max-width: 690px;
+            margin: 0 auto 60px 0;
+            color: var(--muted);
+            font-size: 1.60rem;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 992px) {
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .feature {
+            padding: 36px 28px;
+            border-radius: var(--radius);
+            background: rgba(241, 241, 241, 0.564);
+            transition: var(--transition);
+            text-align: left;
+            max-height: 315px;
+        }
+
+        .feature svg {
+            width: 62px;
+            height: 62px;
+            margin-bottom: 24px;
+            stroke: var(--primary);
+            stroke-width: 1.8;
+            text-align: left;
+        }
+
+        .feature h3 { margin-bottom: 14px; font-size: 1.45rem; font-weight: 700; }
+        .feature p { font-size: 1.2rem; }
+
+        /* ────────────────────────────────────────────────
+           New "Choose your solution" section styles
+        ───────────────────────────────────────────────── */
+        .choose-solution {
+            text-align: center;
+            margin: 80px 0 120px;
+        }
+
+        .choose-solution h2 {
+            font-size: 2.8rem;
+            margin-bottom: 16px;
+        }
+
+        .choose-solution p {
+            font-size: 1.3rem;
+            color: var(--muted);
+            max-width: 680px;
+            margin: 0 auto 40px;
+        }
+
+        .compare-btn {
+            display: inline-flex;                /* changed from flex to inline-flex so it doesn't take full width */
+            align-items: center;
+            gap: 24px;
+            background: var(--primary-dark);
+            color: white;
+            padding: 16px 36px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.15rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            margin-left: auto;
+            margin-right: 0;
+            
+        }
+
+        .hero4 .container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;       /* keeps h2 and p left-aligned */
+            position: relative; 
+            max-width: 1200px;           /* allows absolute positioning if needed */
+        }
+
+        .hero4 .container .compare-btn {
+            margin-top: -152px;              /* space after paragraph */
+            margin-left: auto;             /* pushes to right */
+            margin-right: 0px;
+        }
+
+        /* Optional: make sure it stays right-aligned on larger screens */
+        @media (min-width: 769px) {
+            .hero4 .container .compare-btn {
+                margin-left: auto;
+            }
+        }
+
+        /* On mobile, center it again if you prefer */
+        @media (max-width: 768px) {
+            .hero4 .container .compare-btn {
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+
+        /* Optional: on very small screens, center it again */
+        @media (max-width: 768px) {
+            .compare-btn {
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+
+        .compare-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(37,99,235,0.25);
+        }
+
+        /* ────────────────────────────────────────────────
+           New detailed product cards section (after choose solution)
+        ───────────────────────────────────────────────── */
+        /* Main parent cards */
+.product-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+    gap: 48px;
+    margin: 60px 0 120px;
+}
+
+.product-card {
+    background: rgba(184, 173, 244, 0.317);
+    border: 1px solid var(--border);
+    border-radius: var(--radius2);
+    padding: 48px 48px;
+    margin-left: 25px;
+    box-shadow: var(--shadow);
+    color: var(--text);
+}
+
+.product-card2 {
+    background: #000000;               /* pure black background */
+    border: 1px solid #333;            /* subtle dark border for definition */
+    border-radius: var(--radius2);
+    padding: 48px 48px;
+    margin-right: 25px;
+    box-shadow: var(--shadow);
+    color: white;                      /* all text white by default */
+}
+
+.product-card2 p{
+    font-size: 1.1rem;
+    margin: 20px 0 30px;
+}
+
+.product-card2 .tagline {
+    font-size: 1.1rem;
+    color: white;
+    margin-bottom: 24px;
+    font-weight: 500;
+}
+
+
+
+/* Make inner section cards contrast nicely on black background */
+.product-card2 .product-section {
+    background: #111111;               /* dark gray inner cards */
+    border: 1px solid #333333;
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin: 32px 0;
+    color: white;                      /* ensure text stays white */
+}
+
+.product-card2 .product-section h4 {
+    color: white;
+}
+
+.product-card2 .product-section ul li svg {
+    fill: #60a5fa;                     /* light blue checkmarks for visibility */
+}
+
+.product-card2 .product-section p,
+.product-card2 .product-section ul li {
+    color: #e5e7eb;                    /* light gray for body text */
+}
+
+.product-card2 h2 {
+    font-size: 24px;
+    padding-top: 10px;
+}
+
+.product-card2 .studio-cta:hover {
+    background: var(--primary-dark);
+    transform: translateY(-3px);
+}
+
+        .product-card:nth-child(2) {
+            background: #f0fdfa;          /* light mint/teal for Studio – matches site */
+            border-color: #a7f3d0;
+        }
+
+        /* Inner section cards (What you get, Perfect for, Pricing) */
+        .product-section {
+            background: #f8fafc;          /* very light gray background */
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 24px 28px;
+            margin: 32px 0;
+        }
+
+        .product-section:first-of-type {
+            margin-top: 0;
+        }
+
+        .product-section h4 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text);
+        }
+
+        .product-section ul {
+            list-style: none;
+            margin: 0;
+        }
+
+        .product-section ul li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+            font-size: 1.05rem;
+            line-height: 1.5;
+        }
+
+        .product-section ul li svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--primary);
+            margin-right: 12px;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        .product-section p {
+            font-size: 1.05rem;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .product-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            color: black;
+            padding-top: 30px;
+        }
+
+        .product-card h3 {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        .product-card p {
+            font-size: 1.1rem;
+            margin-bottom: 22px;
+            color: var(--text);
+            max-width: 480px;
+        }
+
+        .product-card .tagline {
+            font-size: 1.1rem;
+            color: black;
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+
+        .product-card .cta {
+            display: block;
+            margin: 24px 0 32px;
+            font-weight: 600;
+            font-size: 1.15rem;
+        }
+
+        .product-card .pro-cta {
+            background: var(--primary);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 10px;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .product-card .pro-cta:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .product-card2 .studio-cta {
+            background: var(--primary);
+            color: white;
+            padding: 14px 15px;
+            border-radius: 7px;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 600;
+            max-width: 350px;
+            font-size: 1.1rem;
+        }
+
+        .product-card .studio-cta:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .product-card ul {
+            list-style: none;
+            margin: 24px 0;
+        }
+
+        .product-card ul li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            font-size: 1.05rem;
+        }
+
+        .product-card ul li svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--primary);
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .product-card .perfect-for {
+            margin-top: 32px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .product-card .perfect-for ul li {
+            color: var(--muted);
+        }
+
+        .stats { background: var(--light); }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 48px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .stat svg {
+            width: 40px;
+            height: 40px;
+            fill: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .stat h3 {
+            font-size: 3.1rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .pricing {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .pricing-card {
+            padding: 48px 36px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: white;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .pricing-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(0,0,0,0.08); }
+
+        .pricing-card h3 { font-size: 1.9rem; margin-bottom: 8px; }
+
+        .pricing-card .price {
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 12px 0;
+        }
+
+        .pricing-card .subtitle {
+            text-align: center;
+            color: var(--muted);
+            font-size: 1rem;
+            margin-bottom: 28px;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            margin: 32px 0;
+            color: var(--muted);
+        }
+
+        .pricing-card ul li {
+            margin-bottom: 14px;
+            font-size: 1.08rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .pricing-card ul svg {
+            width: 22px;
+            height: 22px;
+            fill: var(--primary);
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .pricing-card .btn { width: 100%; text-align: center; margin-top: 24px; font-size: 1.1rem; padding: 14px; }
+
+        .testimonials { background: var(--light); }
+
+        .slider-wrapper {
+            position: relative;
+            max-width: 1100px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .slides-container {
+            display: flex;
+            position: relative;
+        }
+
+        .slide {
+            flex: 0 0 100%;
+            padding: 0 20px;
+            opacity: 0;
+            transform: translateX(20px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+            position: absolute;
+            width: 100%;
+            pointer-events: none;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+            position: relative;
+            pointer-events: auto;
+        }
+
+        .testimonial-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            min-height: 320px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .stars {
+            color: #fbbf24;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .quote {
+            font-style: italic;
+            margin-bottom: 24px;
+            color: var(--muted);
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .author {
+            font-weight: 700;
+            margin-bottom: 6px;
+            font-size: 1.1rem;
+        }
+
+        .title {
+            color: var(--muted);
+            font-size: 0.98rem;
+        }
+
+        .slider-controls {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        .slider-btn {
+            background: rgba(37,99,235,0.85);
+            color: white;
+            border: none;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            font-size: 1.6rem;
+            cursor: pointer;
+            pointer-events: auto;
+            transition: background 0.25s;
+        }
+
+        .slider-btn:hover { background: var(--primary); }
+
+        .slider-dots {
+            text-align: center;
+            margin-top: 32px;
+        }
+
+        .dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: #cbd5e1;
+            border-radius: 50%;
+            margin: 0 8px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .dot.active {
+            background: var(--primary);
+            transform: scale(1.3);
+        }
+
+        .logos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 32px;
+            margin-top: 60px;
+            text-align: center;
+            opacity: 0.85;
+        }
+
+        .logos div {
+            font-weight: 600;
+            color: var(--muted);
+            font-size: 1.1rem;
+        }
+
+        .cta {
+            background: linear-gradient(135deg, var(--primary), #1e40af);
+            color: white;
+            text-align: center;
+            padding: 120px 24px;
+        }
+
+        .cta h2 {
+            color: white;
+            font-size: 2.8rem;
+            margin-bottom: 32px;
+        }
+
+        footer {
+            background: var(--dark);
+            color: #cbd5e1;
+            padding: 80px 0 48px;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        footer a {
+            color: #94a3b8;
+            text-decoration: none;
+            margin: 0 14px;
+            transition: color 0.2s;
+        }
+
+        footer a:hover { color: white; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.6rem; }
+            .hero p { font-size: 1.15rem; }
+            h2 { font-size: 2.2rem; }
+            nav ul { gap: 20px; font-size: 0.95rem; }
+            .slider-btn { width: 44px; height: 44px; font-size: 1.3rem; }
+            .trust-logos {
+                gap: 30px;
+                padding: 16px 0;
+            }
+            .trust-logos img { height: 32px; }
+        }
+
+        .movable-video-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 960px;
+            margin: -230px auto 120px;
+            text-align: center;
+        }
+
+        .movable-video {
+            width: 100%;
+            max-width: 80%;
+            height: auto;
+            box-shadow: 0 25px 60px -15px rgba(0,0,0,0.35);
+            display: block;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo"><img src="logo-dark.svg"></div>
+                <ul>
+                    <li>
+                        <div class="account">
+                        <a href="#">Product
+                            <svg viewBox="0 0 20 20">
+                                <path d="M5 7l5 5 5-5H5z"/>
+                            </svg>
+                        </a>
+                    </li>
+                    <li><a href="#">Pricing</a></li>
+                    <li>
+                        <div class="account">
+                        <a href="#">Learn
+                            <svg viewBox="0 0 20 20">
+                                <path d="M5 7l5 5 5-5H5z"/>
+                            </svg>
+                        </a>
+                    </li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+                <div class="nav-right">
+                    <div class="account">
+                        Account
+                        <svg viewBox="0 0 20 20">
+                            <path d="M5 7l5 5 5-5H5z"/>
+                        </svg>
+                    </div>
+                    <a href="#" class="btn">Get Started</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Static WordPress.
+                <h1>Done Right.</h1>
+            </h1>
+            <p>Simply Static converts WordPress to static HTML.</p>
+            <p>Keep the flexibility, add bulletproof security and instant performance.</p>
+
+            <div class="buttons">
+                <a href="#" class="btn">Get Started Today</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="movable-video-wrapper video-centered">
+        <video class="movable-video" controls autoplay muted loop playsinline>
+            <source src="simply-static-teaser.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <section class="hero2">
+        <p>With over <span style="color: var(--primary-dark) !important;">40,000 active users</span> and over <span style="color: var(--primary-dark) !important;">1,400,000 downloads</span>,
+            Simply Static is the <span style="color: var(--primary-dark) !important;">most popular</span> static site generator for
+            WordPress. It’s also trusted by industry-leading businesses.</p>
+        
+        <div class="trust-logos">
+            <img src="microsoft.webp" alt="Microsoft">
+            <img src="unicef.webp" alt="UNICEF">
+            <img src="rapid.webp" alt="RapidAPI">
+            <img src="hp.webp" alt="HP">
+            <img src="dash.webp" alt="Dash">
+            <img src="postman.webp" alt="Postman">
+            <img src="near.webp" alt="NEAR">
+            <img src="mailtrap.webp" alt="Mailtrap">
+        </div>
+    </section>
+
+    <section class="hero3">
+        <div class="container">
+            <h2>What is Static WordPress?</h2>
+            <p class="section-sub">WordPress powers your content. Static files power your site. The best of both worlds for the best results.</p>
+
+            <div class="features">
+                <div class="feature">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    <h3>Performance</h3>
+                    <p>Forget expensive hosting, complex caching setups, and countless performance plugins. Static WordPress delivers instant page loads from a global CDN.</p>
+                </div>
+
+                <div class="feature">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    <h3>Security</h3>
+                    <p>No database, no login page, no vulnerabilities. Static sites can’t be hacked the way traditional WordPress can. Rock-solid security by design.</p>
+                </div>
+
+                <div class="feature">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <h3>Zero Maintenance</h3>
+                    <p>Stop updating plugins every day. Stop worrying about security patches. Focus on your content while Simply Static handles the technical stuff.</p>
+                </div>
+
+                <div class="feature">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118L2.98 9.09c-.783-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+                    <h3>Full Compatibility</h3>
+                    <p>Keep using your favorite WordPress plugins – forms, SEO, page builders, and multilingual. Simply Static works with the tools you already love.</p>
+                </div>
+            </div>
+        </section>
+
+            <!-- Choose your solution intro -->
+        <section class="hero4">
+            <div class="container">
+                <h2>Choose your solution</h2>
+                <p>Two products. Two different needs. Which one fits you?</p>
+                    <a href="#" class="compare-btn">
+                        Compare Studio vs Pro
+                    </a>
+            </div>
+
+            <!-- NEW DETAILED PRODUCT SECTION – separate from pricing -->
+            <div class="product-cards">
+
+                <!-- Simply Static Pro -->
+                <div class="product-card">
+                    <h2>Simply Static Pro</h2>
+                    <div class="tagline">WordPress plugin for your own server</div>
+                    <p>For developers and agencies who want maximum control and profit margins.</p>
+                    <a href="#" class="pro-cta">Get Simply Static Pro</a>
+
+                    <div class="product-section">
+                        <h4>What you get:</h4>
+                        <ul>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>WordPress Plugin</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Deploy to any platform (GitHub, AWS, Netlify, etc.)</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Static-friendly forms & search</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Multilingual and Multisite support</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Complete technical control</li>
+                        </ul>
+                    </div>
+
+                    <div class="product-section">
+                        <h4>Perfect for:</h4>
+                        <ul>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Developers managing multiple client sites</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Agencies with existing infrastructure</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Technical users who want flexibility</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Freelancers maximizing profit margins</li>
+                        </ul>
+                    </div>
+
+                    <div class="product-section">
+                        <h4>Pricing:</h4>
+                        <ul>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>$99/year per site</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>$299/year unlimited sites</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Simply Static Studio – use product-card2 for black bg + white text -->
+                <div class="product-card2">
+                    <h2>Simply Static Studio</h2>
+                    <div class="tagline">All-in-one managed WordPress hosting.</div>
+                    <p>For businesses and content creators who want zero maintenance.</p>
+                    <a href="#" class="studio-cta">Try Free for 7 Days - No Credit Card</a>
+
+                    <div class="product-section">
+                        <h4>What you get:</h4>
+                        <ul>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Managed WordPress hosting</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Static site hosting on global CDN</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Automated backups & SSL</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>One-click WordPress login</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Everything from Simply Static Pro</li>
+                        </ul>
+                    </div>
+
+                    <div class="product-section">
+                        <h4>Perfect for:</h4>
+                        <ul>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Businesses running 1-5 websites</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Content creators who want simplicity</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Anyone who doesn’t want to manage servers</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Teams who value convenience over control</li>
+                        </ul>
+                    </div>
+
+                    <div class="product-section">
+                        <h4>Pricing:</h4>
+                        <ul>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>From $15/month per site</li>
+                            <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Agency plans available</li>
+                        </ul>
+                    </div>
+                </div>
+
+    </section>
+
+    <section class="stats">
+        <div class="container">
+            <h2>Trusted Worldwide</h2>
+
+            <div class="stats-grid">
+                <div class="stat">
+                    <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                    <h3>40K+</h3><p>Users</p>
+                </div>
+                <div class="stat">
+                    <svg viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    <h3>1.5M+</h3><p>Downloads</p>
+                </div>
+                <div class="stat">
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <h3>4.5/5</h3><p>Rating</p>
+                </div>
+                <div class="stat">
+                    <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 14h-3v3h-2v-3H8v-2h3v-3h2v3h3v2z"/></svg>
+                    <h3>25+</h3><p>Integrations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>Choose Your Solution</h2>
+            <p class="section-sub">Two powerful options tailored to different needs — pick the one that's right for you.</p>
+
+            <div class="pricing">
+                <div class="pricing-card">
+                    <h3>Simply Static Pro</h3>
+                    <div class="price">$99<span style="font-size:1.1rem;">/year</span></div>
+                    <p class="subtitle">per site — or $299/year for unlimited sites</p>
+                    <ul>
+                        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>WordPress Plugin</li>
+                        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Deploy Anywhere (GitHub, Netlify, AWS…)</li>
+                        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Static Forms & Search</li>
+                        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Multilingual & Multisite Support</li>
+                        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Complete Technical Control</li>
+                    </ul>
+                    <a href="#" class="btn">Get Simply Static Pro</a>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>Simply Static Studio</h3>
+                    <div class="price">From $15<span style="font-size:1.1rem;">/month</span></div>
+                    <p class="subtitle">per site — bulk & agency plans available</p>
+                    <ul>
+                        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Managed WordPress Hosting</li>
+                        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Static Hosting on Global CDN</li>
+                        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Automated Backups & SSL</li>
+                        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Everything in Pro Included</li>
+                        <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Zero Server Management</li>
+                    </ul>
+                    <a href="#" class="btn">Try Studio Free (7 Days)</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2>Hear from our happy users</h2>
+            <p class="section-sub">We helped thousands of people switch to Static WordPress. Read about their experience with us:</p>
+
+            <div class="slider-wrapper" id="sliderWrapper">
+                <div class="slides-container" id="slides">
+                    <div class="slide active">
+                        <div class="testimonial-card">
+                            <div class="stars">★★★★★</div>
+                            <p class="quote">I was having many issues with malware, but it ultimately led me to this static solution for WordPress sites, and I’m enjoying this new approach to developing WordPress projects quickly and securely.</p>
+                            <div>
+                                <div class="author">Andre Esteves Perrone</div>
+                                <div class="title">Developer & Instructor</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slide">
+                        <div class="testimonial-card">
+                            <div class="stars">★★★★★</div>
+                            <p class="quote">I ended up converting one WordPress site to static, and it was super simple. I had one question about GitHub access, which was answered quickly.</p>
+                            <div>
+                                <div class="author">Dan Holloran</div>
+                                <div class="title">Full-Stack-Developer</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slide">
+                        <div class="testimonial-card">
+                            <div class="stars">★★★★★</div>
+                            <p class="quote">This is a great addition, as it allows a site to be hosted in S3/Cloudfront and prevents WordPress attacks.</p>
+                            <div>
+                                <div class="author">Kevin Withnall</div>
+                                <div class="title">CTO</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slide">
+                        <div class="testimonial-card">
+                            <div class="stars">★★★★★</div>
+                            <p class="quote">… Simply Static is a comprehensive solution for anyone looking to improve their WordPress site’s performance, security, and cost-effectiveness. With the bonus of outstanding support from Patrick, it’s a must-have for any WordPress user. Highly recommended!</p>
+                            <div>
+                                <div class="author">Maarten Emmerink</div>
+                                <div class="title">Founder & CEO</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slide">
+                        <div class="testimonial-card">
+                            <div class="stars">★★★★★</div>
+                            <p class="quote">Publishing a Jamstack site from WordPress gives the best of both worlds—flexible content creation with a serverless website (we publish to S3).</p>
+                            <div>
+                                <div class="author">Douglas Stein</div>
+                                <div class="title">Director of Engineering</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slide">
+                        <div class="testimonial-card">
+                            <div class="stars">★★★★★</div>
+                            <p class="quote">WordPress is very useful but too insecure, unreliable, and slow to be used by critical sites without a solution like this. This way, we get the benefits of WordPress without the downsides.</p>
+                            <div>
+                                <div class="author">Jocelyn Earl</div>
+                                <div class="title">CTO</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slide">
+                        <div class="testimonial-card">
+                            <div class="stars">★★★★★</div>
+                            <p class="quote">As an agency, we work with many customers who come to us with either existing WordPress sites or new sites that are perfect candidates for static sites. Supporting static sites is a lighter lift on the agency site, and the customer wins on better security and typically better performance […].</p>
+                            <div>
+                                <div class="author">Jim Hankins</div>
+                                <div class="title">Founder & CEO</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slide">
+                        <div class="testimonial-card">
+                            <div class="stars">★★★★★</div>
+                            <p class="quote">Static sites have many benefits. The pro version has a good feature for a solid implementation. I’ve encountered a few edge cases, and their support has been prompt and professional.</p>
+                            <div>
+                                <div class="author">Scott Green</div>
+                                <div class="title">Founder & CEO</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slide">
+                        <div class="testimonial-card">
+                            <div class="stars">★★★★★</div>
+                            <p class="quote">The plugin setup was easy and works great out of the box. The documentation is good, and support is great if needed, too!</p>
+                            <div>
+                                <div class="author">Herbert Hoekstra</div>
+                                <div class="title">WordPress Developer</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slider-controls">
+                    <button class="slider-btn prev" onclick="prevSlide()">←</button>
+                    <button class="slider-btn next" onclick="nextSlide()">→</button>
+                </div>
+
+                <div class="slider-dots" id="dots"></div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>Works With Your Favorite Tools</h2>
+
+            <div class="logos">
+                <div>Elementor</div>
+                <div>WooCommerce</div>
+                <div>Yoast SEO</div>
+                <div>WPForms</div>
+                <div>Polylang</div>
+                <div>Rank Math</div>
+                <div>Gravity Forms</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Make WordPress Fast & Secure?</h2>
+            <a href="#" class="btn" style="font-size:1.2rem; padding:16px 40px;">Get Started Today</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>
+                <a href="#">Blog</a> |
+                <a href="#">Documentation</a> |
+                <a href="#">Pricing</a> |
+                <a href="#">Support</a> |
+                <a href="#">Privacy Policy</a> |
+                <a href="#">Terms of Service</a>
+            </p>
+            <p style="margin-top:24px;">© 2026 Simply Static. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const dotsContainer = document.getElementById('dots');
+        const sliderWrapper = document.getElementById('sliderWrapper');
+
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('span');
+            dot.classList.add('dot');
+            if (i === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsContainer.appendChild(dot);
+        }
+        const dots = document.querySelectorAll('.dot');
+
+        function updateView() {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === currentIndex);
+            });
+            dots.forEach((dot, i) => dot.classList.toggle('active', i === currentIndex));
+        }
+
+        function goToSlide(index) {
+            currentIndex = (index + totalSlides) % totalSlides;
+            updateView();
+        }
+
+        function nextSlide() { goToSlide(currentIndex + 1); }
+        function prevSlide() { goToSlide(currentIndex - 1); }
+
+        let autoPlayInterval = setInterval(nextSlide, 6000);
+
+        sliderWrapper.addEventListener('mouseenter', () => clearInterval(autoPlayInterval));
+        sliderWrapper.addEventListener('mouseleave', () => autoPlayInterval = setInterval(nextSlide, 6000));
+
+        updateView();
+    </script>
+
+</body>
+</html>
